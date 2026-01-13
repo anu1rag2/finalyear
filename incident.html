@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Traffic Incident Reporting</title>
+<style>
+  /* Colors */
+  :root {
+    --background: #14213d; /* Tangaroa */
+    --text-color: #60a5fa; /* Vibrant light blue */
+    --accent: #3b82f6;
+    --input-bg: #1e2a58;
+    --input-focus-shadow: #60a5fa;
+    --btn-bg: #2563eb;
+    --btn-bg-hover: #1e40af;
+    --btn-bg-active: #1e3a9e;
+    --card-bg-pending: rgba(96,165,250,0.15);
+    --card-bg-verified: rgba(34,197,94,0.15);
+  }
+
+  /* Background with subtle traffic pattern */
+  body 
+   {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background);
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 30px,
+      rgba(255, 255, 255, 0.05) 30px,
+      rgba(255, 255, 255, 0.05) 32px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 30px,
+      rgba(255, 255, 255, 0.05) 30px,
+      rgba(255, 255, 255, 0.05) 32px
+    ),
+    url('data:image/svg+xml;utf8,<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="30" stroke="white" stroke-opacity="0.05" stroke-width="2"/><path d="M16 52L48 12" stroke="white" stroke-opacity="0.05" stroke-width="2"/></svg>');
+    background-repeat: repeat;
+    background-size: 64px 64px;
+    margin: 0;
+    padding: 30px 15px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeInPage 1.2s ease forwards;
+    color: var(--text-color);
+  }
+
+  /* Page fade-in */
+  @keyframes fadeInPage {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  /* Main wrapper */
+  .main-wrapper {
+    max-width: 1200px;
+    width: 100%;
+  }
+
+  header {
+    font-size: 3rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 45px;
+    user-select: none;
+    animation: pulse 3s infinite ease-in-out;
+    text-shadow: 0 0 8px var(--text-color);
+  }
+
+  @keyframes pulse {
+    0%, 100% { text-shadow: 0 0 8px var(--text-color); }
+    50% { text-shadow: 0 0 18px #93c5fd; }
+  }
+
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+  }
+
+  /* Panels styling */
+  .form-section, .login-section, .dashboard-section {
+    background: rgba(24, 34, 71, 0.85);
+    border-radius: 20px;
+    padding: 35px 40px;
+    flex: 1 1 350px;
+    min-width: 350px;
+    max-width: 430px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+    color: var(--text-color);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .form-section:hover,
+  .login-section:hover,
+  .dashboard-section:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 50px rgba(38, 99, 224, 0.9);
+  }
+
+  h2 {
+    margin-top: 0;
+    margin-bottom: 28px;
+    font-weight: 700;
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 12px;
+    user-select: none;
+    letter-spacing: 1.1px;
+    font-size: 1.75rem;
+  }
+
+  label {
+    display: block;
+    margin-top: 20px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    user-select: none;
+  }
+
+  /* Inputs styling */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="date"],
+  input[type="time"],
+  select,
+  textarea,
+  input[type="file"] {
+    width: 100%;
+    padding: 15px 20px;
+    margin-top: 8px;
+    border-radius: 14px;
+    border: none;
+    font-size: 1.1rem;
+    outline: none;
+    color: var(--text-color);
+    background: var(--input-bg);
+    box-shadow: inset 3px 3px 8px #0e1b3f, inset -3px -3px 10px #344a85;
+    transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+    font-weight: 500;
+    user-select: text;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="password"]:focus,
+  input[type="date"]:focus,
+  input[type="time"]:focus,
+  select:focus,
+  textarea:focus {
+    background: #253c82;
+    box-shadow: 0 0 16px var(--input-focus-shadow);
+    transform: scale(1.04);
+    color: #dbeafe;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+
+  /* Buttons */
+  button {
+    width: 100%;
+    margin-top: 32px;
+    padding: 18px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: white;
+    background: var(--btn-bg);
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 8px 28px #1e40afcc;
+    cursor: pointer;
+    transition: background 0.4s ease, box-shadow 0.4s ease, transform 0.15s ease;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  button:hover {
+    background: var(--btn-bg-hover);
+    box-shadow: 0 14px 40px #1e3a9ecc;
+  }
+
+  button:active {
+    background: var(--btn-bg-active);
+    box-shadow: 0 6px 18px #142949cc;
+    transform: scale(0.95);
+  }
+
+  /* Ripple effect on button click */
+  button:focus:not(:focus-visible) {
+    outline: none;
+  }
+  button:focus-visible {
+    outline: 3px solid var(--input-focus-shadow);
+    outline-offset: 4px;
+  }
+
+  /* Incident Card Animations */
+  @keyframes bounceFadeIn {
+    0% {
+      opacity: 0;
+      transform: translateY(25px) scale(0.95);
+    }
+    50% {
+      transform: translateY(-8px) scale(1.02);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .incident-card {
+    background: var(--card-bg-pending);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-top: 22px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    color: var(--text-color);
+    user-select: none;
+    animation: bounceFadeIn 0.8s ease forwards;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+
+  .incident-card.pending {
+    border-left: 8px solid #facc15; /* amber */
+  }
+
+  .incident-card.verified {
+    border-left: 8px solid #22c55e; /* emerald green */
+    background: var(--card-bg-verified);
+    box-shadow: 0 8px 20px rgba(34,197,94,0.35);
+  }
+
+  .incident-card strong {
+    color: #a5d8ff;
+  }
+
+  .image-preview {
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.4);
+    user-select: none;
+    margin-top: 12px;
+    object-fit: contain;
+    align-self: center;
+  }
+
+  .card-buttons {
+    margin-top: 14px;
+    display: flex;
+    gap: 14px;
+  }
+
+  .card-buttons button {
+    flex: 1;
+    font-size: 1rem;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    box-shadow: none;
+    transition: background 0.3s ease, transform 0.15s ease;
+  }
+
+  .btn-verify {
+    background: #22c55e;
+    color: white;
+  }
+
+  .btn-verify:hover {
+    background: #16a34a;
+    transform: scale(1.05);
+  }
+
+  .btn-delete {
+    background: #ef4444;
+    color: white;
+  }
+
+  .btn-delete:hover {
+    background: #b91c1c;
+    transform: scale(1.05);
+  }
+
+  /* Dashboard extra fields for better usability */
+  .dashboard-section h2 {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 1000px) {
+    .container {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .form-section, .login-section, .dashboard-section {
+      max-width: 100%;
+    }
+  }
+  nav {
+    background-color: #203a43;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  nav h1 {
+    font-size: 1.8rem;
+    color: #00f2fe;
+    margin: 0;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    padding: 0;
+    margin: 0;
+  }
+  nav ul li {
+    margin-left: 4.5rem;
+  }
+  nav ul li a {
+    text-decoration: none;
+    color: #e0e0e0;
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+  nav ul li a:hover {
+    color: #00f2fe;
+    
+  }
+</style>
+</head>
+<body>
+   <nav>
+    <h1>Traffic Management System</h1>
+    <ul>
+      
+      <li><a href="Untitled-1.html">Home</a></li>
+      <li><a href="traffic-dashboard.html">Traffic Monitoring</a></li>
+      <li><a href="signal.html">Signal Timing & Status</a></li>
+      <li><a href="incident 5.html">Incident Reporting</a></li>
+      <li><a href="ambulance-detection.html">Ambulance Detection</a></li>
+      <li><a href="route-optimization.html">Route Optimization</a></li>
+      <li><a href="hospital-alert.html">Hospital Communication</a></li>
+    </ul>
+  </nav>
+  <div class="main-wrapper">
+    <header>Traffic Incident Reporting System</header>
+    <div class="container">
+
+      <!-- Incident Report Form -->
+      <section class="form-section">
+        <h2>Report an Incident</h2>
+        <form id="incidentForm" autocomplete="off" novalidate>
+          <label for="incidentType">Incident Type *</label>
+          <select id="incidentType" required>
+            <option value="">-- Select Incident Type --</option>
+            <option value="Accident">Accident</option>
+            <option value="Road Block">Road Block</option>
+            <option value="Traffic Signal Issue">Traffic Signal Issue</option>
+            <option value="Road Damage">Road Damage</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <label for="severity">Severity Level *</label>
+          <select id="severity" required>
+            <option value="">-- Select Severity --</option>
+            <option value="Low">Low</option>
+            <option value="Moderate">Moderate</option>
+            <option value="High">High</option>
+            <option value="Critical">Critical</option>
+          </select>
+
+          <label for="description">Description *</label>
+          <textarea id="description" placeholder="Describe the incident..." required></textarea>
+
+          <label for="location">Location *</label>
+          <input type="text" id="location" placeholder="e.g., Main St & 5th Ave" required />
+
+          <label for="date">Date of Incident *</label>
+          <input type="date" id="date" required />
+
+          <label for="time">Time of Incident *</label>
+          <input type="time" id="time" required />
+
+          <label for="reporterName">Your Name *</label>
+          <input type="text" id="reporterName" placeholder="Full Name" required />
+
+          <label for="reporterEmail">Your Email *</label>
+          <input type="email" id="reporterEmail" placeholder="example@mail.com" required />
+
+          <label for="imageInput">Upload Image (Optional)</label>
+          <input type="file" id="imageInput" accept="image/*" />
+
+          <img id="previewImage" alt="Image Preview" class="image-preview" />
+
+          <button type="submit">Submit Incident</button>
+        </form>
+      </section>
+
+      <!-- Login / Registration -->
+      <section class="login-section">
+        <h2>User Registration / Login</h2>
+        <form id="authForm" autocomplete="off" novalidate>
+          <label for="authEmail">Email *</label>
+          <input type="email" id="authEmail" placeholder="Enter your email" required />
+
+          <label for="authPassword">Password *</label>
+          <input type="password" id="authPassword" placeholder="Enter your password" required />
+
+          <button type="button" onclick="registerUser()">Register</button>
+          <button type="submit">Login</button>
+        </form>
+      </section>
+
+      <!-- Admin Dashboard -->
+      <section class="dashboard-section">
+        <h2>Incident Verification Panel</h2>
+        <div id="incidentList">
+          <p style="font-style: italic; color: #60a5fa;">No incidents reported yet.</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+<script>
+  const incidentForm = document.getElementById("incidentForm");
+  const imageInput = document.getElementById("imageInput");
+  const previewImage = document.getElementById("previewImage");
+  const incidentList = document.getElementById("incidentList");
+  const authForm = document.getElementById("authForm");
+
+  let incidents = [];
+  let users = [];
+
+  // Image preview
+  imageInput.addEventListener("change", () => {
+    const file = imageInput.files[0];
+    if (file) {
+      previewImage.src = URL.createObjectURL(file);
+      previewImage.style.display = "block";
+    } else {
+      previewImage.src = "";
+      previewImage.style.display = "none";
+    }
+  });
+
+  // Submit Incident Form
+  incidentForm.addEventListener("submit", e => {
+    e.preventDefault();
+
+    const incidentType = document.getElementById("incidentType").value.trim();
+    const description = document.getElementById("description").value.trim();
+    const location = document.getElementById("location").value.trim();
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+    const severity = document.getElementById("severity").value.trim();
+    const reporterName = document.getElementById("reporterName").value.trim();
+    const reporterEmail = document.getElementById("reporterEmail").value.trim();
+    const imageFile = imageInput.files[0];
+
+    if (!incidentType || !description || !location || !date || !time || !severity || !reporterName || !reporterEmail) {
+      alert("Please fill out all required fields.");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      const imageData = event.target.result || null;
+
+      const incident = {
+        id: Date.now(),
+        incidentType,
+        description,
+        location,
+        date,
+        time,
+        severity,
+        reporterName,
+        reporterEmail,
+        imageData,
+        verified: false,
+      };
+
+      incidents.push(incident);
+      displayIncidents();
+      incidentForm.reset();
+      previewImage.style.display = "none";
+      alert("Incident reported successfully!");
+    };
+
+    if (imageFile) {
+      reader.readAsDataURL(imageFile);
+    } else {
+      reader.onload({target:{result:null}});
+    }
+  });
+
+  // Display Incidents in dashboard
+  function displayIncidents() {
+    incidentList.innerHTML = "";
+    if (incidents.length === 0) {
+      incidentList.innerHTML = '<p style="font-style: italic; color: #60a5fa;">No incidents reported yet.</p>';
+      return;
+    }
+
+    incidents.forEach(incident => {
+      const card = document.createElement("div");
+      card.className = "incident-card " + (incident.verified ? "verified" : "pending");
+      card.innerHTML = `
+        <strong>Type:</strong> ${incident.incidentType}<br/>
+        <strong>Description:</strong> ${incident.description}<br/>
+        <strong>Location:</strong> ${incident.location}<br/>
+        <strong>Date & Time:</strong> ${incident.date} ${incident.time}<br/>
+        <strong>Severity:</strong> ${incident.severity}<br/>
+        <strong>Reporter:</strong> ${incident.reporterName} (${incident.reporterEmail})<br/>
+        ${incident.imageData ? `<img src="${incident.imageData}" alt="Incident Image" class="image-preview" />` : ''}
+        <div class="card-buttons">
+          ${!incident.verified ? `<button class="btn-verify" onclick="verifyIncident(${incident.id})">Verify</button>` : ''}
+          <button class="btn-delete" onclick="deleteIncident(${incident.id})">Delete</button>
+        </div>
+      `;
+      incidentList.appendChild(card);
+    });
+  }
+
+  // Verify Incident
+  function verifyIncident(id) {
+    const incident = incidents.find(i => i.id === id);
+    if (incident) {
+      incident.verified = true;
+      displayIncidents();
+    }
+  }
+
+  // Delete Incident
+  function deleteIncident(id) {
+    incidents = incidents.filter(i => i.id !== id);
+    displayIncidents();
+  }
+
+  // Register User (dummy implementation)
+  function registerUser() {
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value.trim();
+
+    if (!email || !password) {
+      alert("Please enter both email and password to register.");
+      return;
+    }
+
+    if (users.find(u => u.email === email)) {
+      alert("User already exists.");
+      return;
+    }
+
+    users.push({email, password});
+    alert("Registration successful! You can now log in.");
+    authForm.reset();
+  }
+
+  // Login User (dummy implementation)
+  authForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value.trim();
+
+    const user = users.find(u => u.email === email && u.password === password);
+    if (user) {
+      alert(`Welcome back, ${email}! (Demo login successful)`);
+      authForm.reset();
+    } else {
+      alert("Invalid credentials.");
+    }
+  });
+
+  // Initialize preview image hidden
+  previewImage.style.display = "none";
+</script>
+</body>
+</html>

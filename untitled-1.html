@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Traffic Management System</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0f2027;
+    background: linear-gradient(90deg, #2c5364, #203a43, #0f2027);
+    color: #e0e0e0;
+  }
+  nav {
+    background-color: #203a43;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  nav h1 {
+    font-size: 1.8rem;
+    color: #00f2fe;
+    margin: 0;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    padding: 0;
+    margin: 0;
+  }
+  nav ul li {
+    margin-left: 4.5rem;
+  }
+  nav ul li a {
+    text-decoration: none;
+    color: #e0e0e0;
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+  nav ul li a:hover {
+    color: #00f2fe;
+    
+  }
+  header {
+    padding: 4rem 2rem 2rem 2rem;
+    text-align: center;
+  }
+  header h2 {
+    font-size: 2.75rem;
+    margin-bottom: 0.5rem;
+    color: #00f2fe;
+  }
+  header p {
+    font-size: 1.25rem;
+    max-width: 650px;
+    margin: 0 auto;
+    color: #b0d9ea;
+  }
+  section.services {
+    max-width: 1000px;
+    margin: 3rem auto 5rem auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.1rem;
+  }
+  .service-card {
+    background-color: #142f43;
+    border-radius: 18px;
+    box-shadow: 0 0 15px #00f2fe6e;
+    padding: 1.8rem 1.5rem;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+  .service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px #00f2fe;
+  }
+  .service-card h3 {
+    margin-top: 0;
+    color: #00f2fe;
+  }
+  .service-card p {
+    font-size: 0.95rem;
+    color: #b0d9ea;
+  }
+  .footer {
+    background-color: #203a43;
+    color: #7ba9b6;
+    padding: 1rem 2rem;
+    text-align: center;
+    font-size: 0.9rem;
+    border-top: 1px solid #00f2fe44;
+  }
+</style>
+</head>
+<body>
+  <nav>
+    <h1>Traffic Management System</h1>
+    <ul>
+      
+      <li><a href="untitled-1.html">Home</a></li>
+      <li><a href="Traffic monitor.html">Traffic Monitoring</a></li>
+      <li><a href="signal.html">Signal Timing & Status</a></li>
+      <li><a href="incident.html">Incident Reporting</a></li>
+      <li><a href="ambulance-detection.html">Ambulance Detection</a></li>
+      <li><a href="route-optimization.html">Route Optimization</a></li>
+      <li><a href="hospital-alert.html">Hospital Communication</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h2>Welcome to the Advanced Traffic Management System</h2>
+    <p>Monitor real-time traffic conditions, optimize emergency responses, report incidents, and manage traffic signals to improve urban mobility and save lives.</p>
+  </header>
+
+  <section class="services" aria-label="Traffic Management Services">
+    <div class="service-card" onclick="location.href='Traffic monitor.html'">
+       <img src="monitor.png" alt="Paris" style="width: 268px;">
+      <h3>Real-Time Traffic Monitoring</h3>
+      <p>Get up-to-the-minute updates on vehicle flow, congestion, and traffic conditions across the city.</p>
+    </div>
+    <div class="service-card" onclick="location.href='signal.html'">
+    <img src="light1.png" alt="Paris" style="width: 268px;">
+      <h3>Traffic Signal Timing & Status</h3>
+      <p>View and control current traffic signal phases and timings for smoother traffic movement.</p>
+    </div>
+    <div class="service-card" onclick="location.href='incident.html'">
+      <img src="incident.png" alt="Paris" style="width: 268px;">
+      <h3>Incident Reporting System</h3>
+      <p>Report accidents or obstacles quickly to alert authorities and divert traffic.</p>
+    </div>
+   
+    <div class="service-card" onclick="location.href='ambulance-detection.html'">
+       <img src="ambulance.png" alt="Paris" style="width: 268px;">
+      <h3>Ambulance Detection</h3>
+      <p>Automatically detect ambulances on roads to prioritize their movement.</p>
+    </div>
+    <div class="service-card" onclick="location.href='route-optimization.html'">
+       <img src="route1.png" alt="Paris" style="width: 268px;">
+      <h3>Real-Time Ambulance Route Optimization</h3>
+      <p>Get the most efficient routes for ambulances using real-time traffic data.</p>
+    </div>
+    <div class="service-card" onclick="location.href='hospital-alert.html'">
+         <img src="hospital.png" alt="Paris" style="width: 268px;">
+      <h3>Hospital Communication Alert</h3>
+      <p>Notify hospitals immediately about incoming emergencies and patient ETA.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    &copy; 2025 Traffic Management System. All rights reserved.
+  </footer>
+</body>
+</html>
+

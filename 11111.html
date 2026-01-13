@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Traffic Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            /* Changed font-family to 'Inter' for a modern look, keeping fallbacks */
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f2027;
+            background: linear-gradient(90deg, #2c5364, #203a43, #0f2027);
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        nav {
+            background-color: #203a43;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap; /* Allows navigation items to wrap on smaller screens */
+        }
+        nav h1 {
+            font-size: 1.8rem;
+            color: #00f2fe;
+            margin: 0;
+            flex-shrink: 0; /* Prevents h1 from shrinking */
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            padding: 0;
+            margin: 0;
+            flex-wrap: wrap; /* Allows list items to wrap */
+            justify-content: flex-end; /* Aligns items to the right */
+            gap: 2rem; /* Spacing between nav items for better readability */
+        }
+        nav ul li {
+            margin-left: 0; /* Resetting original margin */
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #e0e0e0;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            padding: 0.5rem 0; /* Add some padding for clickable area */
+            display: block; /* Make the whole link clickable */
+        }
+        nav ul li a:hover {
+            color: #00f2fe;
+        }
+        header {
+            padding: 4rem 1.5rem 2rem 1.5rem; /* Adjusted horizontal padding */
+            text-align: center;
+        }
+        header h2 {
+            font-size: clamp(2rem, 5vw, 2.75rem); /* Responsive font size */
+            margin-bottom: 0.5rem;
+            color: #00f2fe;
+        }
+        header p {
+            font-size: clamp(1rem, 2.5vw, 1.25rem); /* Responsive font size */
+            max-width: 650px;
+            margin: 0.75rem auto; /* Adjusted top margin for better spacing */
+            color: #b0d9ea;
+            padding: 0 1rem; /* Added padding to prevent text from touching edges on small screens */
+        }
+        section.services {
+            max-width: 1000px;
+            margin: 3rem auto 5rem auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.1rem;
+            padding: 0 1.5rem; /* Added padding for responsiveness */
+        }
+        .service-card {
+            background-color: #142f43;
+            border-radius: 18px;
+            box-shadow: 0 0 15px #00f2fe6e;
+            padding: 1.8rem 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* Added box-shadow to transition */
+            cursor: pointer;
+            display: flex; /* Flexbox for better content alignment */
+            flex-direction: column; /* Stack content vertically */
+            align-items: center; /* Center items horizontally */
+            text-align: center; /* Center text */
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 25px #00f2fe;
+        }
+        .service-card h3 {
+            margin-top: 1rem; /* Added margin for spacing after image */
+            margin-bottom: 0.5rem;
+            color: #00f2fe;
+            font-size: 1.25rem;
+        }
+        .service-card p {
+            font-size: 0.95rem;
+            color: #b0d9ea;
+            flex-grow: 1; /* Allows paragraph to take up available space */
+        }
+        .service-card img {
+            max-width: 100%; /* Ensures images are responsive */
+            height: auto; /* Maintains aspect ratio */
+            border-radius: 8px; /* Slightly rounded corners for images */
+            object-fit: contain; /* Ensures the whole image is visible */
+        }
+        .footer {
+            background-color: #203a43;
+            color: #7ba9b6;
+            padding: 1.5rem 2rem; /* Increased padding */
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid #00f2fe44;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            nav ul {
+                width: 100%;
+                justify-content: center;
+                margin-top: 1rem;
+            }
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            nav ul li a {
+                padding: 0.5rem 1rem;
+            }
+            .service-card {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+            }
+            nav ul li a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>Traffic Management System</h1>
+        <ul>
+            <li><a href="untitled-1.html">Home</a></li>
+            <li><a href="Traffic monitor.html">Traffic Monitoring</a></li>
+            <li><a href="signal.html">Signal Timing & Status</a></li>
+            <li><a href="incident.html">Incident Reporting</a></li>
+            <li><a href="ambulance-detection.html">Ambulance Detection</a></li>
+            <li><a href="route-optimization.html">Route Optimization</a></li>
+            <li><a href="hospital-alert.html">Hospital Communication</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h2>Welcome to the Advanced Traffic Management System</h2>
+        <p>Monitor real-time traffic conditions, optimize emergency responses, report incidents, and manage traffic signals to improve urban mobility and save lives.</p>
+    </header>
+
+    <section class="services" aria-label="Traffic Management Services">
+        <div class="service-card" onclick="location.href='Traffic monitor.html'">
+            <img src="monitor.png" alt="Icon for Real-Time Traffic Monitoring" style="width: 268px;">
+            <h3>Real-Time Traffic Monitoring</h3>
+            <p>Get up-to-the-minute updates on vehicle flow, congestion, and traffic conditions across the city.</p>
+        </div>
+        <div class="service-card" onclick="location.href='signal.html'">
+            <img src="light1.png" alt="Icon for Traffic Signal Timing & Status" style="width: 268px;">
+            <h3>Traffic Signal Timing & Status</h3>
+            <p>View and control current traffic signal phases and timings for smoother traffic movement.</p>
+        </div>
+        <div class="service-card" onclick="location.href='incident.html'">
+            <img src="incident.png" alt="Icon for Incident Reporting System" style="width: 268px;">
+            <h3>Incident Reporting System</h3>
+            <p>Report accidents or obstacles quickly to alert authorities and divert traffic.</p>
+        </div>
+
+        <div class="service-card" onclick="location.href='ambulance-detection.html'">
+            <img src="ambulance.png" alt="Icon for Ambulance Detection" style="width: 268px;">
+            <h3>Ambulance Detection</h3>
+            <p>Automatically detect ambulances on roads to prioritize their movement.</p>
+        </div>
+        <div class="service-card" onclick="location.href='route-optimization.html'">
+            <img src="route1.png" alt="Icon for Real-Time Ambulance Route Optimization" style="width: 268px;">
+            <h3>Real-Time Ambulance Route Optimization</h3>
+            <p>Get the most efficient routes for ambulances using real-time traffic data.</p>
+        </div>
+        <div class="service-card" onclick="location.href='hospital-alert.html'">
+            <img src="hospital.png" alt="Icon for Hospital Communication Alert" style="width: 268px;">
+            <h3>Hospital Communication Alert</h3>
+            <p>Notify hospitals immediately about incoming emergencies and patient ETA.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        &copy; 2024 Traffic Management System. All rights reserved.
+    </footer>
+</body>
+</html>
